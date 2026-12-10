@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Eclipse FreeBSD</title>
+<meta name="description" content="Who makes Eclipse FreeBSD, and how FreeBSD came to run on the Apple M5: from the first boot to one repository in about three weeks.">
+<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://eclipse-freebsd.com/about/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eclipse-freebsd.com/about/">
+<meta property="og:title" content="About · Eclipse FreeBSD">
+<meta property="og:description" content="How FreeBSD came to run on the Apple M5: from the first boot to one repository in about three weeks.">
+<meta property="og:image" content="https://eclipse-freebsd.com/assets/img/eclipse-board-poster-1080p.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-brand" href="/" aria-label="Eclipse FreeBSD, home">
+    <img src="/assets/brand/eclipse-mark-simple.svg" alt="" width="30" height="30">
+    <span class="nav-word" aria-hidden="true">ECLIPSE <b>FREEBSD</b></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="/what-it-is/">What it is</a></li>
+      <li><a href="/about/" aria-current="page">About</a></li>
+      <li class="nav-github"><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
+      <li><a class="nav-contact" href="mailto:contact@eclipse-freebsd.com">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<header class="page-head">
+  <span class="kicker">About</span>
+  <h1>The story so far</h1>
+  <p class="lead">From the first boot to one repository in about three weeks.</p>
+</header>
+
+<section class="section prose" aria-labelledby="me">
+  <span class="kicker">Who</span>
+  <h2 id="me">Hi, I&rsquo;m Brandon</h2>
+  <p>I&rsquo;m Brandon Thompson, and Eclipse FreeBSD is my project. I use FreeBSD, and when I got an
+    M5 MacBook Air I wanted it to run FreeBSD too: not in a virtual machine, but on the hardware,
+    with the GPU doing its job.</p>
+  <p>That grew. Once the desktop ran, I wanted the macOS programs I use as well, and making them
+    run directly on FreeBSD became the Darwin layer. The pieces were spread across many
+    repositories by then, so I brought them together into one.</p>
+  <p>Other things I&rsquo;ve made along the way:</p>
+  <ul>
+    <li><a href="https://github.com/bjthompson805/eclipse-shell">eclipse-shell</a>, the desktop
+      shell on this system: a bar and app launcher for Hyprland, in Rust and GTK4.</li>
+    <li><a href="https://github.com/bjthompson805/wowupd">wowupd</a>, which installs, updates and
+      starts World of Warcraft clients without the Battle.net launcher.</li>
+  </ul>
+  <p>You can find me on <a href="https://github.com/bjthompson805">GitHub</a>, or write to
+    <a href="mailto:contact@eclipse-freebsd.com">contact@eclipse-freebsd.com</a>.</p>
+</section>
+
+<section class="section" aria-labelledby="history">
+  <span class="kicker">History</span>
+  <h2 id="history">How it came together</h2>
+  <ol class="timeline">
+    <li>
+      <time datetime="2026-11-17">17 November 2026</time>
+      <h3>First light</h3>
+      <p>m1n1 goes onto the Mac and talks to a FreeBSD computer over USB-C. Its hypervisor runs on
+        the M5, and by the end of the day a FreeBSD 15.1 kernel boots under it, with a new driver
+        for the M5&rsquo;s interrupt controller.</p>
+    </li>
+    <li>
+      <time datetime="2026-11-18">18 November</time>
+      <h3>All ten cores</h3>
+      <p>FreeBSD runs on every CPU. The internal SSD reads at about 3.5&nbsp;GB/s. USB, the keyboard
+        and the trackpad work, and the console appears on the Mac&rsquo;s own screen.</p>
+    </li>
+    <li>
+      <time datetime="2026-11-19">19&ndash;20 November</time>
+      <h3>Wireless</h3>
+      <p>Apple&rsquo;s N1 chip boots its firmware. Bluetooth works once its commands are matched to the
+        ones macOS sends, then Wi-Fi scans, joins a WPA2 network and reaches the internet.</p>
+    </li>
+    <li>
+      <time datetime="2026-11-20">20&ndash;21 November</time>
+      <h3>Display and GPU</h3>
+      <p>The display driver starts the M5&rsquo;s display coprocessor. The GPU&rsquo;s firmware comes up,
+        runs its first compute job, then Vulkan runs on FreeBSD and the M5 draws its first frame.</p>
+    </li>
+    <li>
+      <time datetime="2026-11-22">22 November</time>
+      <h3>On its own</h3>
+      <p>FreeBSD boots from the Mac&rsquo;s SSD, on ZFS, with no cable attached, into a GPU-accelerated
+        Hyprland desktop.</p>
+    </li>
+    <li>
+      <time datetime="2026-11-23">23&ndash;24 November</time>
+      <h3>Sound and sight</h3>
+      <p>The headphone jack plays, then the speakers, protected from overheating by Asahi&rsquo;s
+        speaker-safety daemon. The FaceTime camera follows.</p>
+    </li>
+    <li>
+      <time datetime="2026-12-02">2&ndash;4 December</time>
+      <h3>The Darwin layer</h3>
+      <p>Mach and Darwin&rsquo;s system calls go into the FreeBSD kernel, and Darwin&rsquo;s userland is
+        rebuilt to run on it. Metal arrives on the M5&rsquo;s GPU with its first triangle.</p>
+    </li>
+    <li>
+      <time datetime="2026-12">December</time>
+      <h3>A macOS game starts</h3>
+      <p>World of Warcraft&rsquo;s macOS client opens its window on FreeBSD and plays its intro
+        cinematic, with sound.</p>
+    </li>
+    <li class="now">
+      <time datetime="2026-12-09">9 December</time>
+      <h3>Totality</h3>
+      <p>Everything comes together in one repository: Eclipse FreeBSD.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section prose" aria-labelledby="thanks">
+  <span class="kicker">Thanks</span>
+  <h2 id="thanks">Standing on others&rsquo; work</h2>
+  <p>None of this would exist without the projects it builds on:</p>
+  <ul>
+    <li><a href="https://asahilinux.org/">Asahi Linux</a>: m1n1, U-Boot, the Linux drivers for Apple
+      silicon, and Mesa&rsquo;s support for Apple&rsquo;s GPU.</li>
+    <li>Aurora Silicon: M4 and M5 support in Linux and Mesa.</li>
+    <li><a href="https://www.darlinghq.org/">Darling</a>: the Darwin userland and frameworks.</li>
+    <li>NextBSD and <a href="https://ravynos.com/">ravynOS</a>: Mach on FreeBSD.</li>
+    <li>HakiOS: Metal&rsquo;s shader language, translated for Mesa.</li>
+    <li><a href="https://www.freebsd.org/">FreeBSD</a>, the system everything here runs on.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-brand" href="/" aria-label="Eclipse FreeBSD, home">
+        <img src="/assets/brand/eclipse-freebsd-horizontal.svg" alt="Eclipse FreeBSD" width="1426" height="420" loading="lazy">
+      </a>
+      <div class="footer-contact">
+        <span class="kicker">Contact</span>
+        <a href="mailto:contact@eclipse-freebsd.com">contact@eclipse-freebsd.com</a>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/what-it-is/">What it is</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd">Repository</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd/tree/main/docs">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-legal">
+      <p>Eclipse FreeBSD is an independent project. It is not affiliated with or endorsed by Apple&nbsp;Inc.,
+        the FreeBSD Foundation, or the Eclipse Foundation and its Eclipse IDE.</p>
+      <p>Apple, Mac, MacBook Air, macOS and Metal are trademarks of Apple&nbsp;Inc. FreeBSD is a registered
+        trademark of the FreeBSD Foundation. World of Warcraft is a trademark of Blizzard Entertainment.
+        Eclipse is a trademark of the Eclipse Foundation.</p>
+      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence; the projects it includes keep their own.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

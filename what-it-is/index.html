@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it is · Eclipse FreeBSD</title>
+<meta name="description" content="Eclipse FreeBSD runs FreeBSD on the Apple M5 MacBook Air, with the hardware working, GPU acceleration, and a Darwin layer that runs macOS programs natively. Here is what that means, what works, and what you need.">
+<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://eclipse-freebsd.com/what-it-is/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eclipse-freebsd.com/what-it-is/">
+<meta property="og:title" content="What it is · Eclipse FreeBSD">
+<meta property="og:description" content="FreeBSD on the Apple M5 MacBook Air, with GPU acceleration and macOS programs running natively. What works, and what you need.">
+<meta property="og:image" content="https://eclipse-freebsd.com/assets/img/eclipse-freebsd-poster-1080p.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-brand" href="/" aria-label="Eclipse FreeBSD, home">
+    <img src="/assets/brand/eclipse-mark-simple.svg" alt="" width="30" height="30">
+    <span class="nav-word" aria-hidden="true">ECLIPSE <b>FREEBSD</b></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="/what-it-is/" aria-current="page">What it is</a></li>
+      <li><a href="/about/">About</a></li>
+      <li class="nav-github"><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
+      <li><a class="nav-contact" href="mailto:contact@eclipse-freebsd.com">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<header class="page-head">
+  <span class="kicker">What it is</span>
+  <h1>FreeBSD, on the M5 Mac</h1>
+  <p class="lead">Eclipse FreeBSD runs the FreeBSD operating system on Apple&rsquo;s M5 MacBook Air.
+    The Mac&rsquo;s hardware works, the desktop is GPU-accelerated, and a built-in Darwin layer
+    runs macOS programs directly. Everything needed to build and install it is in one
+    repository, and it&rsquo;s free.</p>
+</header>
+
+<section class="section" aria-labelledby="short">
+  <span class="kicker">In short</span>
+  <h2 id="short">Three things it does</h2>
+  <div class="cards wide">
+    <div class="card">
+      <span class="kicker">The hardware</span>
+      <h3>Runs on the Mac</h3>
+      <p>FreeBSD 15.1 with drivers for the M5: all ten CPU cores, the SSD, the display, Wi-Fi,
+        Bluetooth, sound, the camera, the keyboard, the trackpad and the battery.</p>
+    </div>
+    <div class="card">
+      <span class="kicker">The GPU</span>
+      <h3>Uses the graphics chip</h3>
+      <p>A FreeBSD driver for the M5&rsquo;s GPU, with Vulkan and OpenGL through Mesa. The Hyprland
+        desktop and its apps are drawn by the GPU, not the CPU.</p>
+    </div>
+    <div class="card">
+      <span class="kicker">The Darwin layer</span>
+      <h3>Runs macOS programs</h3>
+      <p>The FreeBSD kernel learns to speak Darwin, the core of macOS, so native macOS programs
+        can run directly, with their windows, Metal graphics and sound. No virtual machine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="terms">
+  <span class="kicker">A few terms</span>
+  <h2 id="terms">The words on this site</h2>
+  <dl class="terms">
+    <div>
+      <dt>FreeBSD</dt>
+      <dd>A free, open-source Unix operating system, developed since 1993. It runs servers,
+        network gear and game consoles, and descends from BSD, the Berkeley version of Unix.</dd>
+    </div>
+    <div>
+      <dt>Darwin</dt>
+      <dd>The open-source core of macOS: its kernel (XNU, which combines Mach and BSD code) and
+        its basic libraries. Darwin also descends from BSD, which is why the two systems fit
+        together.</dd>
+    </div>
+    <div>
+      <dt>Apple M5</dt>
+      <dd>The chip in Apple&rsquo;s M5 MacBook Air: CPU, GPU and a set of helper processors (for
+        the display, the SSD, sound and so on) on one piece of silicon.</dd>
+    </div>
+    <div>
+      <dt>Driver</dt>
+      <dd>The part of the kernel that knows how to talk to one piece of hardware. Apple doesn&rsquo;t
+        document its chips, so each driver here was written from open-source work by others and
+        from watching macOS use the hardware.</dd>
+    </div>
+    <div>
+      <dt>m1n1</dt>
+      <dd>A bootloader from the Asahi Linux project. The Mac&rsquo;s own firmware starts it, and it
+        prepares the machine for a non-Apple system.</dd>
+    </div>
+    <div>
+      <dt>Vulkan, OpenGL, Metal</dt>
+      <dd>Ways for programs to use the GPU. Vulkan and OpenGL are the open standards; Metal is
+        Apple&rsquo;s own. Mesa is the open-source project that implements them.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section" aria-labelledby="layers">
+  <span class="kicker">How it fits together</span>
+  <h2 id="layers">From the chip up</h2>
+  <p class="muted">Read from the bottom: each layer starts the one above it.</p>
+  <div class="stack wide" role="list">
+    <div class="layer top" role="listitem">
+      <div>Your programs and the Hyprland desktop</div>
+      <div>macOS programs</div>
+    </div>
+    <div class="layer" role="listitem">
+      <div>FreeBSD&rsquo;s userland<small>Mesa: Vulkan and OpenGL</small></div>
+      <div>The Darwin userland<small>dyld, libSystem, AppKit, Metal</small></div>
+    </div>
+    <div class="layer kernel" role="listitem">
+      <div>The FreeBSD 15.1 kernel<small>M5 drivers · GPU driver · Mach and Darwin system calls</small></div>
+    </div>
+    <div class="layer boot" role="listitem">
+      <div>The boot chain<small>iBoot (Apple) → m1n1 → U-Boot → FreeBSD loader</small></div>
+    </div>
+    <div class="layer hw" role="listitem">
+      <div>The MacBook Air (M5)</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="works">
+  <span class="kicker">Status</span>
+  <h2 id="works">What works</h2>
+  <p>Tested on the reference machine, an M5 MacBook Air with 16&nbsp;GB of memory.</p>
+  <div class="table-wrap wide">
+    <table>
+      <thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>CPU</td><td><span class="status ok">Works</span></td><td class="notes">All 10 cores, with frequency scaling</td></tr>
+        <tr><td>SSD</td><td><span class="status ok">Works</span></td><td class="notes">About 3.5&nbsp;GB/s, with a ZFS root</td></tr>
+        <tr><td>Display</td><td><span class="status ok">Works</span></td><td class="notes">Built-in panel and brightness</td></tr>
+        <tr><td>GPU</td><td><span class="status ok">Works</span></td><td class="notes">Vulkan and OpenGL; Metal for macOS programs</td></tr>
+        <tr><td>Keyboard, trackpad</td><td><span class="status ok">Works</span></td><td class="notes">Multitouch, haptic click, keyboard backlight</td></tr>
+        <tr><td>Wi-Fi, Bluetooth</td><td><span class="status ok">Works</span></td><td class="notes">WPA2 Wi-Fi; Bluetooth Classic and LE</td></tr>
+        <tr><td>Sound</td><td><span class="status ok">Works</span></td><td class="notes">Speakers (with speaker protection) and the headphone jack</td></tr>
+        <tr><td>Camera</td><td><span class="status ok">Works</span></td><td class="notes">Up to 1280&times;720</td></tr>
+        <tr><td>Battery, power</td><td><span class="status ok">Works</span></td><td class="notes">Charge status, charge limit, temperatures, reboot, power-off</td></tr>
+        <tr><td>USB-C</td><td><span class="status ok">Works</span></td><td class="notes">One port, as a USB host</td></tr>
+        <tr><td>macOS programs</td><td><span class="status ok">Early</span></td><td class="notes">Native arm64 programs with windows, Metal, sound and networking. The test case, World of Warcraft&rsquo;s macOS client, opens its window and plays its intro cinematic.</td></tr>
+        <tr><td>Microphones</td><td><span class="status later">Not yet</span></td><td class="notes">Not verified</td></tr>
+        <tr><td>Suspend</td><td><span class="status later">Not yet</span></td><td class="notes">Not started</td></tr>
+        <tr><td>External displays</td><td><span class="status later">Not yet</span></td><td class="notes">The display driver&rsquo;s support is a stub</td></tr>
+        <tr><td>Touch ID</td><td><span class="status no">No</span></td><td class="notes">Needs Apple&rsquo;s Secure Enclave</td></tr>
+        <tr><td>Light sensor</td><td><span class="status no">No</span></td><td class="notes">No driver</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section prose" aria-labelledby="onerepo">
+  <span class="kicker">The design</span>
+  <h2 id="onerepo">Why one repository</h2>
+  <p>A system like this is normally spread across many projects: a bootloader here, a patched kernel
+    there, drivers, a graphics stack, a compatibility layer, each with its own fork and its own
+    version that may or may not match the others.</p>
+  <p>Eclipse FreeBSD keeps every piece in one repository, as source: the bootloaders, the FreeBSD
+    kernel and userland, the display and GPU drivers, Mesa, the Darwin layer, the desktop
+    patches, the build scripts and the notes on how it was made to work. One clone gives you a
+    set of parts that are known to work together, and one history shows how they got there.</p>
+</section>
+
+<section class="section prose" aria-labelledby="need">
+  <span class="kicker">Before you start</span>
+  <h2 id="need">What you need</h2>
+  <ul>
+    <li><strong>An M5 MacBook Air</strong> (model Mac17,4). macOS stays installed and remains the
+      default. Other M5 Macs need porting work first.</li>
+    <li><strong>A second computer</strong>, the <em>host</em>, connected to the Mac with a
+      <strong>USB-C cable</strong>. It builds the system and drives the Mac during the install.
+      Today the guide uses a host running FreeBSD, which is the recommended choice. The goal is
+      for any operating system to work as the host.</li>
+    <li><strong>About 100&nbsp;GB free</strong> on the Mac, for a small second macOS install
+      (which the Mac needs to boot anything else) and for FreeBSD.</li>
+    <li><strong>A WPA2 Wi-Fi network.</strong></li>
+    <li><strong>Comfort with a terminal.</strong> You&rsquo;ll run build scripts and follow a
+      written guide. You don&rsquo;t need to know how drivers or kernels work.</li>
+  </ul>
+  <div class="callout">
+    <p><strong>An early project.</strong> The full install has been done once, on the reference Mac.
+      The scripts were generalized afterwards, so expect rough edges, and keep a backup of
+      anything important on the Mac.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq">
+  <span class="kicker">Questions</span>
+  <h2 id="faq">FAQ</h2>
+  <div class="faq">
+    <details>
+      <summary>Will this erase macOS?</summary>
+      <div>
+        <p>No. FreeBSD goes into its own partition next to macOS, and macOS stays the default
+          system. You choose FreeBSD from the Mac&rsquo;s startup menu.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Does it change my Mac&rsquo;s security?</summary>
+      <div>
+        <p>Only for the new boot entry. Apple silicon keeps a security setting per installed system;
+          the FreeBSD entry needs the &ldquo;permissive&rdquo; setting to start m1n1, and your main
+          macOS keeps its full security.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Will every macOS app run?</summary>
+      <div>
+        <p>No, not yet. The Darwin layer runs native arm64 macOS programs, and it grows as programs
+          need more of macOS. World of Warcraft&rsquo;s macOS client is the test case: it starts,
+          builds its roughly 600 GPU pipelines, opens its window and plays its intro cinematic
+          with sound. Apple&rsquo;s own apps aren&rsquo;t a goal.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How is this different from Asahi Linux?</summary>
+      <div>
+        <p>Asahi Linux brings Linux to Apple silicon Macs, and this project builds on its work:
+          m1n1, U-Boot, its drivers and its GPU support in Mesa, along with Aurora Silicon&rsquo;s
+          M4 and M5 work. Eclipse FreeBSD runs FreeBSD instead of Linux, targets the M5, and adds
+          the Darwin layer for macOS programs.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Which Macs does it support?</summary>
+      <div>
+        <p>The M5 MacBook Air (Mac17,4). Other M5 and M4 Macs share most of the hardware but need
+          their own device tree and firmware values; the porting guide covers what that takes.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Is it free?</summary>
+      <div>
+        <p>Yes. Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence, and each project
+          it includes keeps its own open-source licence. Apple&rsquo;s firmware isn&rsquo;t included:
+          the install copies it from your own Mac.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="deeper">
+  <span class="kicker">Go deeper</span>
+  <h2 id="deeper">The documentation</h2>
+  <p class="muted">The full guides live with the code on GitHub.</p>
+  <ul class="link-list">
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">Install guide <span>From an empty Mac to the desktop</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/hardware.md">Hardware <span>Every device, its driver and status</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">The Darwin layer <span>How macOS programs run</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/boot.md">The boot chain <span>From power button to kernel</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/building.md">Building <span>What each build script makes</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/porting.md">Porting <span>How the M5 was brought up, for the next Mac</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/roadmap.md">Roadmap <span>What is still open</span></a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-brand" href="/" aria-label="Eclipse FreeBSD, home">
+        <img src="/assets/brand/eclipse-freebsd-horizontal.svg" alt="Eclipse FreeBSD" width="1426" height="420" loading="lazy">
+      </a>
+      <div class="footer-contact">
+        <span class="kicker">Contact</span>
+        <a href="mailto:contact@eclipse-freebsd.com">contact@eclipse-freebsd.com</a>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/what-it-is/">What it is</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd">Repository</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd/tree/main/docs">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-legal">
+      <p>Eclipse FreeBSD is an independent project. It is not affiliated with or endorsed by Apple&nbsp;Inc.,
+        the FreeBSD Foundation, or the Eclipse Foundation and its Eclipse IDE.</p>
+      <p>Apple, Mac, MacBook Air, macOS and Metal are trademarks of Apple&nbsp;Inc. FreeBSD is a registered
+        trademark of the FreeBSD Foundation. World of Warcraft is a trademark of Blizzard Entertainment.
+        Eclipse is a trademark of the Eclipse Foundation.</p>
+      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence; the projects it includes keep their own.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
