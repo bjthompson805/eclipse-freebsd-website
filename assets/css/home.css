@@ -216,7 +216,7 @@
 
 /* ---------- Scroll-driven mode ---------- */
 
-html.scrolly .stage { height: 1000vh; }
+html.scrolly .stage { height: 1100vh; }
 
 html.scrolly .stage-view {
   position: sticky;
@@ -259,6 +259,9 @@ html.scrolly .scroll-cue { display: block; }
 html.scrolly .boot li:not(.lit) span { color: var(--muted); border-color: var(--line); background: transparent; }
 html.scrolly .boot li:not(.lit)::before { background: var(--line); }
 html.scrolly .boot li.lit:not(.apple) span { box-shadow: 0 0 18px -4px rgba(217, 178, 106, 0.55); }
+/* Apple's own steps light in white, without the glow of the repository's steps. */
+html.scrolly .boot li.apple.lit span { color: var(--corona); border-color: var(--muted); }
+html.scrolly .boot li.lit + li.lit::before { background: var(--gold-dim); }
 
 @media (max-width: 560px) {
   .boot { gap: 8px 0; }

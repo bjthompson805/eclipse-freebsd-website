@@ -21,7 +21,7 @@
 
   var R = 150;                       // sun radius, in sky units
   var SUN_X = 800, SUN_Y = 400;
-  var MOON_FROM = 0.04, MOON_TO = 0.72;
+  var MOON_FROM = 0.04, MOON_TO = 0.76;
   // The moon comes in from the upper left; on portrait screens, where the
   // sky's sides are cropped, more from above and from closer, so it is in
   // view during the "two bodies" beat.
@@ -81,7 +81,7 @@
     moon.setAttribute("cy", my.toFixed(1));
 
     var light = 1 - covered(d);
-    var total_ = smooth(0.70, 0.76, p);   // totality: the corona and logo take over
+    var total_ = smooth(0.74, 0.80, p);   // totality: the corona and logo take over
 
     dusk.setAttribute("opacity", Math.pow(light, 1.5).toFixed(3));
     glow.setAttribute("opacity", (Math.pow(light, 0.6) * (1 - total_)).toFixed(3));
@@ -109,11 +109,11 @@
       b.style.visibility = w.v > 0.001 ? "visible" : "hidden";
     }
 
-    // The boot path lights up stage by stage across its beat.
+    // The boot path lights up stage by stage once its beat has faded in,
+    // and is fully lit for a while before the beat fades out.
     if (bootBeat) {
       var from = parseFloat(bootBeat.getAttribute("data-from"));
-      var to = parseFloat(bootBeat.getAttribute("data-to"));
-      var q = clamp((p - from - 0.01) / ((to - from) * 0.7));
+      var q = clamp((p - from - 0.025) / 0.10);
       for (var j = 0; j < bootNodes.length; j++) {
         bootNodes[j].classList.toggle("lit", q >= j / (bootNodes.length - 1) - 0.001);
       }

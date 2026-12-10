@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eclipse FreeBSD</title>
-<meta name="description" content="FreeBSD on the Apple M5 MacBook Air, with the hardware working, a GPU-accelerated desktop, and macOS programs running natively. Everything in one repository. Free.">
+<meta name="description" content="FreeBSD on the Apple M5 MacBook Air, with the hardware working, GPU acceleration, and macOS programs running natively. Everything in one repository. Free.">
 <meta name="theme-color" content="#050506">
 <link rel="canonical" href="https://eclipse-freebsd.com/">
 
@@ -117,7 +117,7 @@
         <span class="kicker">The GPU</span>
         <h2>Accelerated</h2>
         <p class="body">Vulkan and OpenGL on the M5&rsquo;s GPU, through a FreeBSD driver and Mesa.
-          The desktop is drawn by the GPU.</p>
+          Desktops and apps are drawn by the GPU.</p>
       </section>
 
       <section class="beat" data-from="0.48" data-to="0.56">
@@ -127,7 +127,7 @@
           run directly, with their windows, Metal graphics and sound. No virtual machine.</p>
       </section>
 
-      <section class="beat beat-boot" data-from="0.575" data-to="0.70">
+      <section class="beat beat-boot" data-from="0.565" data-to="0.745">
         <span class="kicker">Power button to desktop</span>
         <h2>Every step, in source</h2>
         <ol class="boot" aria-label="The boot path">
@@ -137,25 +137,26 @@
           <li><span>U-Boot</span></li>
           <li><span>FreeBSD loader</span></li>
           <li><span>FreeBSD kernel</span></li>
-          <li><span>Desktop &amp; Darwin</span></li>
+          <li><span>Your desktop &amp; Darwin</span></li>
         </ol>
-        <p class="boot-note">Apple&rsquo;s iBoot starts m1n1. Everything after that is built from the repository.</p>
+        <p class="boot-note">Apple&rsquo;s iBoot starts m1n1. From there to the kernel and the Darwin layer,
+          everything is built from the repository.</p>
       </section>
 
-      <section class="beat beat-totality" data-from="0.735" data-to="0.865">
+      <section class="beat beat-totality" data-from="0.775" data-to="0.89">
         <div class="wordmark" role="img" aria-label="Eclipse FreeBSD">
           <span class="wm-top">ECLIPSE</span>
           <span class="wm-bottom" aria-hidden="true"><span>F</span><span>R</span><span>E</span><span>E</span><span>B</span><span>S</span><span>D</span></span>
         </div>
         <h2>One repository</h2>
-        <p class="body">The bootloaders, the kernel and its drivers, the GPU stack, the Darwin layer
-          and the desktop. Everything it takes, as source, in one place.</p>
+        <p class="body">The bootloaders, the kernel and its drivers, the GPU stack and the Darwin
+          layer. The whole core system, as source, in one place.</p>
       </section>
 
-      <section class="beat beat-free" data-from="0.885" data-to="1">
+      <section class="beat beat-free" data-from="0.905" data-to="1">
         <span class="kicker">Free</span>
-        <h2>Open source, BSD licence</h2>
-        <p class="body">Clone it, read it, build it, change it.</p>
+        <h2>Open source, BSD license</h2>
+        <p class="body">Clone it, read it, build it, change it. Bring your own desktop.</p>
       </section>
     </div>
   </div>
@@ -209,7 +210,7 @@
       <p>Apple, Mac, MacBook Air, macOS and Metal are trademarks of Apple&nbsp;Inc. FreeBSD is a registered
         trademark of the FreeBSD Foundation. World of Warcraft is a trademark of Blizzard Entertainment.
         Eclipse is a trademark of the Eclipse Foundation.</p>
-      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence; the projects it includes keep their own.</p>
+      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause license; the projects it includes keep their own.</p>
     </div>
   </div>
 </footer>

@@ -49,7 +49,7 @@
   <span class="kicker">What it is</span>
   <h1>FreeBSD, on the M5 Mac</h1>
   <p class="lead">Eclipse FreeBSD runs the FreeBSD operating system on Apple&rsquo;s M5 MacBook Air.
-    The Mac&rsquo;s hardware works, the desktop is GPU-accelerated, and a built-in Darwin layer
+    The Mac&rsquo;s hardware works, graphics are GPU-accelerated, and a built-in Darwin layer
     runs macOS programs directly. Everything needed to build and install it is in one
     repository, and it&rsquo;s free.</p>
 </header>
@@ -67,8 +67,8 @@
     <div class="card">
       <span class="kicker">The GPU</span>
       <h3>Uses the graphics chip</h3>
-      <p>A FreeBSD driver for the M5&rsquo;s GPU, with Vulkan and OpenGL through Mesa. The Hyprland
-        desktop and its apps are drawn by the GPU, not the CPU.</p>
+      <p>A FreeBSD driver for the M5&rsquo;s GPU, with Vulkan and OpenGL through Mesa. Wayland
+        desktops and their apps are drawn by the GPU, not the CPU.</p>
     </div>
     <div class="card">
       <span class="kicker">The Darwin layer</span>
@@ -124,7 +124,7 @@
   <p class="muted">Read from the bottom: each layer starts the one above it.</p>
   <div class="stack wide" role="list">
     <div class="layer top" role="listitem">
-      <div>Your programs and the Hyprland desktop</div>
+      <div>Your programs and your desktop<small>Any Wayland compositor; Hyprland is tested</small></div>
       <div>macOS programs</div>
     </div>
     <div class="layer" role="listitem">
@@ -179,8 +179,8 @@
     there, drivers, a graphics stack, a compatibility layer, each with its own fork and its own
     version that may or may not match the others.</p>
   <p>Eclipse FreeBSD keeps every piece in one repository, as source: the bootloaders, the FreeBSD
-    kernel and userland, the display and GPU drivers, Mesa, the Darwin layer, the desktop
-    patches, the build scripts and the notes on how it was made to work. One clone gives you a
+    kernel and userland, the display and GPU drivers, Mesa, the Darwin layer, the patched
+    graphics and input ports, the build scripts and the notes on how it was made to work. One clone gives you a
     set of parts that are known to work together, and one history shows how they got there.</p>
 </section>
 
@@ -219,6 +219,17 @@
       </div>
     </details>
     <details>
+      <summary>Does it come with a desktop?</summary>
+      <div>
+        <p>No. Eclipse FreeBSD is the core operating system: the boot chain, the kernel and its
+          drivers, the graphics stack and the Darwin layer. Which desktop you run on it is up to you.</p>
+        <p>The reference Mac runs Hyprland, and the repository carries the patched ports it uses.
+          macOS programs open their windows through Wayland, so for those you need a Wayland
+          compositor; so far they&rsquo;ve been tested with Hyprland. Programs without windows need
+          no desktop at all.</p>
+      </div>
+    </details>
+    <details>
       <summary>Does it change my Mac&rsquo;s security?</summary>
       <div>
         <p>Only for the new boot entry. Apple silicon keeps a security setting per installed system;
@@ -254,8 +265,8 @@
     <details>
       <summary>Is it free?</summary>
       <div>
-        <p>Yes. Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence, and each project
-          it includes keeps its own open-source licence. Apple&rsquo;s firmware isn&rsquo;t included:
+        <p>Yes. Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause license, and each project
+          it includes keeps its own open-source license. Apple&rsquo;s firmware isn&rsquo;t included:
           the install copies it from your own Mac.</p>
       </div>
     </details>
@@ -267,7 +278,7 @@
   <h2 id="deeper">The documentation</h2>
   <p class="muted">The full guides live with the code on GitHub.</p>
   <ul class="link-list">
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">Install guide <span>From an empty Mac to the desktop</span></a></li>
+    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">Install guide <span>From an empty Mac to a running system</span></a></li>
     <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/hardware.md">Hardware <span>Every device, its driver and status</span></a></li>
     <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">The Darwin layer <span>How macOS programs run</span></a></li>
     <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/boot.md">The boot chain <span>From power button to kernel</span></a></li>
@@ -302,7 +313,7 @@
       <p>Apple, Mac, MacBook Air, macOS and Metal are trademarks of Apple&nbsp;Inc. FreeBSD is a registered
         trademark of the FreeBSD Foundation. World of Warcraft is a trademark of Blizzard Entertainment.
         Eclipse is a trademark of the Eclipse Foundation.</p>
-      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause licence; the projects it includes keep their own.</p>
+      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause license; the projects it includes keep their own.</p>
     </div>
   </div>
 </footer>
