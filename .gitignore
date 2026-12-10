@@ -1,0 +1,11 @@
+# The teaser is hosted on YouTube and embedded; keep video and audio out of git.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.zip
+
+.DS_Store

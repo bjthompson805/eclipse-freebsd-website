@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+  <radialGradient id="scorona" cx="0" cy="0" r="330" gradientUnits="userSpaceOnUse">
+    <stop offset="0.44" stop-color="#FFF6E4" stop-opacity="0"/>
+    <stop offset="0.455" stop-color="#FFF6E4" stop-opacity="0.95"/>
+    <stop offset="0.50" stop-color="#F4DDAE" stop-opacity="0.50"/>
+    <stop offset="0.62" stop-color="#D9B26A" stop-opacity="0.16"/>
+    <stop offset="0.80" stop-color="#B08A4A" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#B08A4A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="scoronaS" cx="0" cy="0" r="200" gradientUnits="userSpaceOnUse">
+    <stop offset="0.72" stop-color="#FFF6E4" stop-opacity="0.9"/>
+    <stop offset="0.82" stop-color="#D9B26A" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#D9B26A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sdisc" cx="0" cy="0" r="150" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#020203"/>
+    <stop offset="0.82" stop-color="#060607"/>
+    <stop offset="1" stop-color="#1A160F"/>
+  </radialGradient>
+  <radialGradient id="srayfade" cx="0" cy="0" r="300" gradientUnits="userSpaceOnUse">
+    <stop offset="0.48" stop-color="#fff"/>
+    <stop offset="1" stop-color="#000"/>
+  </radialGradient>
+  <mask id="sraymask" maskUnits="userSpaceOnUse" x="-340" y="-340" width="680" height="680">
+    <rect x="-340" y="-340" width="680" height="680" fill="url(#srayfade)"/>
+  </mask>
+</defs>
+
+<g transform="translate(200 200)"><g>
+    <circle r="200" fill="url(#scoronaS)"/>
+    <circle r="150" fill="#050506"/>
+    <circle r="150" fill="none" stroke="#FFF6E4" stroke-width="14"/>
+  </g></g>
+</svg>
