@@ -124,7 +124,7 @@
   <p class="muted">Read from the bottom: each layer starts the one above it.</p>
   <div class="stack wide" role="list">
     <div class="layer top" role="listitem">
-      <div>Your programs and your desktop<small>Any Wayland compositor; Hyprland is tested</small></div>
+      <div>Your programs and your desktop<small>Your choice of Wayland compositor; Hyprland is tested</small></div>
       <div>macOS programs</div>
     </div>
     <div class="layer" role="listitem">
@@ -223,10 +223,12 @@
       <div>
         <p>No. Eclipse FreeBSD is the core operating system: the boot chain, the kernel and its
           drivers, the graphics stack and the Darwin layer. Which desktop you run on it is up to you.</p>
-        <p>The reference Mac runs Hyprland, and the repository carries the patched ports it uses.
-          macOS programs open their windows through Wayland, so for those you need a Wayland
-          compositor; so far they&rsquo;ve been tested with Hyprland. Programs without windows need
-          no desktop at all.</p>
+        <p>macOS programs open their windows through Wayland, so for those you need a Wayland
+          compositor. Programs without windows need no desktop at all.</p>
+        <p>The reference Mac runs Hyprland, the only compositor tested so far. The M5&rsquo;s display
+          needs two small workarounds in the compositor, and the repository carries them for
+          Hyprland. Other compositors should work once they have the same two; none has been tried
+          yet.</p>
       </div>
     </details>
     <details>
