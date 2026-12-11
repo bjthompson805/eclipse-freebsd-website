@@ -207,89 +207,6 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq">
-  <span class="kicker">Questions</span>
-  <h2 id="faq">FAQ</h2>
-  <div class="faq">
-    <details>
-      <summary>Will this erase macOS?</summary>
-      <div>
-        <p>No. FreeBSD goes into its own partition next to macOS, and macOS stays the default
-          system. You choose FreeBSD from the Mac&rsquo;s startup menu.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Does it come with a desktop?</summary>
-      <div>
-        <p>No. Eclipse FreeBSD is the core operating system: the boot chain, the kernel and its
-          drivers, the graphics stack and the Darwin layer. Which desktop you run on it is up to you.</p>
-        <p>macOS programs open their windows through Wayland, so for those you need a Wayland
-          compositor. Programs without windows need no desktop at all.</p>
-        <p>The reference Mac runs Hyprland, the only compositor tested so far. The M5&rsquo;s display
-          needs two small workarounds in the compositor, and the repository carries them for
-          Hyprland. Other compositors should work once they have the same two; none has been tried
-          yet.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Does it change my Mac&rsquo;s security?</summary>
-      <div>
-        <p>Only for the new boot entry. Apple silicon keeps a security setting per installed system;
-          the FreeBSD entry needs the &ldquo;permissive&rdquo; setting to start m1n1, and your main
-          macOS keeps its full security.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Will every macOS app run?</summary>
-      <div>
-        <p>No, not yet. The Darwin layer runs native arm64 macOS programs, and it grows as programs
-          need more of macOS. World of Warcraft&rsquo;s macOS client is the test case: it starts,
-          builds its roughly 600 GPU pipelines, opens its window and plays its intro cinematic
-          with sound. Apple&rsquo;s own apps aren&rsquo;t a goal.</p>
-      </div>
-    </details>
-    <details>
-      <summary>How is this different from Asahi Linux?</summary>
-      <div>
-        <p>Asahi Linux brings Linux to Apple silicon Macs, and this project builds on its work:
-          m1n1, U-Boot, its drivers and its GPU support in Mesa, along with Aurora Silicon&rsquo;s
-          M4 and M5 work. Eclipse FreeBSD runs FreeBSD instead of Linux, targets the M5, and adds
-          the Darwin layer for macOS programs.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Which Macs does it support?</summary>
-      <div>
-        <p>The M5 MacBook Air (Mac17,4). Other M5 and M4 Macs share most of the hardware but need
-          their own device tree and firmware values; the porting guide covers what that takes.</p>
-      </div>
-    </details>
-    <details>
-      <summary>Is it free?</summary>
-      <div>
-        <p>Yes. Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause license, and each project
-          it includes keeps its own open-source license. Apple&rsquo;s firmware isn&rsquo;t included:
-          the install copies it from your own Mac.</p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="deeper">
-  <span class="kicker">Go deeper</span>
-  <h2 id="deeper">The documentation</h2>
-  <p class="muted">The full guides live with the code on GitHub.</p>
-  <ul class="link-list">
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">Install guide <span>From an empty Mac to a running system</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/hardware.md">Hardware <span>Every device, its driver and status</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">The Darwin layer <span>How macOS programs run</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/boot.md">The boot chain <span>From power button to kernel</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/building.md">Building <span>What each build script makes</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/porting.md">Porting <span>How the M5 was brought up, for the next Mac</span></a></li>
-    <li><a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/roadmap.md">Roadmap <span>What is still open</span></a></li>
-  </ul>
-</section>
-
 </main>
 
 <footer class="footer">
@@ -305,8 +222,7 @@
       <ul class="footer-links">
         <li><a href="/what-it-is/">What it is</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="https://github.com/bjthompson805/eclipse-freebsd">Repository</a></li>
-        <li><a href="https://github.com/bjthompson805/eclipse-freebsd/tree/main/docs">Documentation</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
       </ul>
     </div>
     <div class="footer-legal">

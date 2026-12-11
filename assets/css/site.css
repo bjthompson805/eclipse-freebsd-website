@@ -386,54 +386,6 @@ td.notes { color: var(--muted); }
 .timeline h3 { margin: 0.15em 0 0.2em; }
 .timeline p { color: var(--muted); }
 
-/* FAQ */
-.faq { margin-top: 1.5em; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 18px 36px 18px 0;
-  position: relative;
-  color: var(--corona);
-  font-size: 1.125rem;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after {
-  content: "";
-  position: absolute;
-  right: 6px;
-  top: 50%;
-  width: 10px; height: 10px;
-  border-right: 1.5px solid var(--gold);
-  border-bottom: 1.5px solid var(--gold);
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 0.2s;
-}
-.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-.faq details > div { padding: 0 0 20px; color: var(--text); }
-.faq details > div p + p { margin-top: 0.8em; }
-
-/* Link list ("Go deeper") */
-.link-list { list-style: none; padding: 0; margin-top: 1.5em; display: grid; gap: 10px; }
-.link-list a {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  text-decoration: none;
-  color: var(--corona);
-  background: var(--ink-2);
-  transition: border-color 0.2s;
-}
-.link-list a:hover { border-color: var(--gold-dim); }
-.link-list span { color: var(--muted); font-size: 0.9375rem; text-align: right; }
-@media (max-width: 560px) {
-  .link-list a { flex-direction: column; gap: 2px; }
-  .link-list span { text-align: left; }
-}
-
 /* ---------- Footer ---------- */
 
 .footer {

@@ -11,7 +11,7 @@ from the root of `main`. There's no build step: edit the files and push.
 | Path | Contents |
 |---|---|
 | `index.html` | Home: the scroll-driven eclipse, ending with the teaser video |
-| `what-it-is/` | What it is, for newcomers: what works, what you need, FAQ |
+| `what-it-is/` | What it is, for newcomers: what it does, what works, what you need |
 | `about/` | About the author and the project's history |
 | `404.html` | Not-found page (GitHub Pages serves it for any missing path) |
 | `assets/css/site.css` | Shared styles: colours, top bar, footer, content pages |
