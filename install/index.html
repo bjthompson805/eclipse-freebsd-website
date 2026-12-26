@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · Eclipse FreeBSD</title>
+<meta name="description" content="Download Eclipse FreeBSD and install it on an M5 MacBook Air from the Mac itself, next to macOS. Every step, and what each one does.">
+<meta name="theme-color" content="#050506">
+<link rel="canonical" href="https://eclipse-freebsd.com/install/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eclipse-freebsd.com/install/">
+<meta property="og:title" content="Install · Eclipse FreeBSD">
+<meta property="og:description" content="Download Eclipse FreeBSD and install it next to macOS on an M5 MacBook Air: every step, and what each one does.">
+<meta property="og:image" content="https://eclipse-freebsd.com/assets/img/eclipse-freebsd-poster-1080p.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/install.css">
+<script src="/assets/js/install.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-brand" href="/" aria-label="Eclipse FreeBSD, home">
+    <img src="/assets/brand/eclipse-mark-simple.svg" alt="" width="30" height="30">
+    <span class="nav-word" aria-hidden="true">ECLIPSE <b>FREEBSD</b></span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="/what-it-is/">What it is</a></li>
+      <li><a href="/install/" aria-current="page">Install</a></li>
+      <li><a href="/about/">About</a></li>
+      <li class="nav-github"><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
+      <li><a class="nav-contact" href="mailto:contact@eclipse-freebsd.com">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<header class="page-head">
+  <span class="kicker">Install</span>
+  <h1>Get Eclipse FreeBSD</h1>
+  <p class="lead">FreeBSD installs into a partition of its own, next to macOS, from the Mac itself.
+    No USB drive or second computer is needed. macOS stays installed and is always the way back.</p>
+</header>
+
+<div class="tabs-bar">
+  <div class="tabs" role="tablist" aria-label="Install">
+    <a class="tab" role="tab" id="tab-download" href="#download" aria-controls="download" aria-selected="true">Download</a>
+    <a class="tab" role="tab" id="tab-guide" href="#guide" aria-controls="guide" aria-selected="false">Installation guide</a>
+  </div>
+</div>
+
+<!-- ============================================================ Download -->
+<div class="tabpanel" role="tabpanel" id="download" aria-labelledby="tab-download" tabindex="-1">
+
+<section class="section" aria-labelledby="dl-release">
+  <span class="kicker">Latest release</span>
+  <h2 id="dl-release">Eclipse FreeBSD 2026.12.25</h2>
+  <div class="download-card wide">
+    <div class="download-main">
+      <p class="download-name"><code>eclipse-freebsd-2026.12.25.zip</code> <span class="muted">· 1.2&nbsp;GB</span></p>
+      <p class="muted">For the M5 MacBook Air (Mac17,4). Download it in macOS on that Mac.</p>
+    </div>
+    <div class="button-row">
+      <a class="button primary" href="https://github.com/bjthompson805/eclipse-freebsd/releases/download/2026.12.25/eclipse-freebsd-2026.12.25.zip">Download</a>
+      <a class="button" href="https://github.com/bjthompson805/eclipse-freebsd/releases">All releases</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dl-inside">
+  <span class="kicker">In the zip</span>
+  <h2 id="dl-inside">Four files</h2>
+  <div class="table-wrap wide">
+    <table class="files">
+      <thead><tr><th>File</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>eclipse-boot.bin</code></td><td class="notes">The <em>boot object</em>: m1n1 with Eclipse&rsquo;s boot menu, and U-Boot, in one file. The Mac&rsquo;s firmware starts it instead of a macOS kernel.</td></tr>
+        <tr><td><code>eclipse-installer.img</code></td><td class="notes">The live system: a desktop that runs from the TRANSFER partition, with the installer and tools for repairs. It changes nothing on the SSD until you tell the installer to.</td></tr>
+        <tr><td><code>fetch-firmware-macos-metal.sh</code></td><td class="notes">A script you run in macOS. It copies the firmware FreeBSD needs from the Mac (and, for running macOS programs later, a copy of macOS&rsquo;s system) to TRANSFER. It only reads macOS.</td></tr>
+        <tr><td><code>README.txt</code></td><td class="notes">The same steps as the <a href="#guide">installation guide</a>, in short.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dl-need">
+  <span class="kicker">Before you start</span>
+  <h2 id="dl-need">What you need</h2>
+  <ul class="checklist">
+    <li><strong>An M5 MacBook Air</strong> (model Mac17,4), with macOS and an administrator account.</li>
+    <li><strong>Free space on the SSD</strong>: about 60&nbsp;GB for the macOS stub, 20&nbsp;GB for TRANSFER,
+      and as much as you like for FreeBSD. Plus about 18&nbsp;GB while Apple&rsquo;s macOS installer is downloaded.</li>
+    <li><strong>An internet connection</strong> in macOS, for the zip and for the macOS installer.</li>
+    <li><strong>A supported macOS version for the stub</strong> (below). Your own macOS can be any version.</li>
+    <li><strong>About an hour</strong>, most of it waiting for downloads and copies.</li>
+    <li><strong>A backup</strong> of anything important. macOS isn&rsquo;t changed, but partitioning is never risk-free.</li>
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="dl-versions">
+  <span class="kicker">The stub&rsquo;s macOS</span>
+  <h2 id="dl-versions">Supported macOS versions</h2>
+  <p>The second, small macOS install (the <em>stub</em>) decides which firmware Apple&rsquo;s
+    start-up loads into the display, GPU and SSD controllers before FreeBSD runs. FreeBSD&rsquo;s drivers are
+    written for particular versions of that firmware, so the stub must run one of these. Each is one that
+    Apple&rsquo;s <code>softwareupdate</code> offers for this Mac.</p>
+  <div class="table-wrap versions">
+    <table>
+      <thead><tr><th>Version</th><th>Build</th></tr></thead>
+      <tbody>
+        <tr><td>macOS 27.2.1</td><td>26B131</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dl-verify">
+  <span class="kicker">Optional</span>
+  <h2 id="dl-verify">Check the download</h2>
+  <p>In Terminal, the checksum should match the one below (and the one on the release page):</p>
+  <div class="cmd"><pre><code>shasum -a 256 ~/Downloads/eclipse-freebsd-2026.12.25.zip</code></pre></div>
+  <p class="hash"><code>a3a2dbda612210135fb577a0b3dc9127e9e2e1711f1528c247a5e92858e25822</code></p>
+  <div class="button-row next">
+    <a class="button primary" href="#guide" data-tab="guide">Next: the installation guide</a>
+  </div>
+</section>
+
+</div>
+
+<!-- ============================================================ Guide -->
+<div class="tabpanel" role="tabpanel" id="guide" aria-labelledby="tab-guide" tabindex="-1">
+
+<section class="section" aria-labelledby="g-pieces">
+  <span class="kicker">First, the big picture</span>
+  <h2 id="g-pieces">How the pieces fit together</h2>
+  <p>An Apple silicon Mac only boots into a macOS install. So Eclipse FreeBSD needs a
+    small second macOS, the <em>stub</em>, whose kernel is replaced by Eclipse&rsquo;s boot object. Your
+    SSD ends up with four parts:</p>
+
+  <div class="disk wide" role="list" aria-label="The SSD after the install">
+    <div class="part p-macos" role="listitem">
+      <span class="part-name">Macintosh HD</span>
+      <span class="part-kind">APFS · your macOS</span>
+      <p>Not changed. You download, copy and run the script here.</p>
+    </div>
+    <div class="part p-stub" role="listitem">
+      <span class="part-name">MacOS Stub</span>
+      <span class="part-kind">APFS · a second macOS</span>
+      <p>A supported macOS version, set to Reduced Security, starting <code>eclipse-boot.bin</code> instead of its own kernel.</p>
+    </div>
+    <div class="part p-freebsd" role="listitem">
+      <span class="part-name">FreeBSD</span>
+      <span class="part-kind">made APFS, erased later</span>
+      <p>A placeholder in Disk Utility. The installer erases it and puts FreeBSD there (ZFS or UFS).</p>
+    </div>
+    <div class="part p-transfer" role="listitem">
+      <span class="part-name">TRANSFER</span>
+      <span class="part-kind">MS-DOS (FAT) · shared</span>
+      <p>Both systems read it. It holds the download, the firmware copied from the stub, and the live system.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">What happens when the Mac starts</h3>
+  <ol class="chain wide">
+    <li><b>iBoot</b><span>Apple&rsquo;s start-up firmware. It starts the startup disk, here MacOS Stub, and loads the stub&rsquo;s firmware into the display, GPU and SSD controllers.</span></li>
+    <li><b>m1n1</b><span>From <code>eclipse-boot.bin</code>, where macOS&rsquo;s kernel would be. It prepares the hardware and shows Eclipse&rsquo;s boot menu.</span></li>
+    <li><b>U-Boot</b><span>Finds the FreeBSD partition you picked, or the live system on TRANSFER.</span></li>
+    <li><b>FreeBSD</b><span>Its loader, then the kernel and your system.</span></li>
+  </ol>
+</section>
+
+<section class="section steps" aria-labelledby="g-steps">
+  <span class="kicker">Six steps</span>
+  <h2 id="g-steps">The install</h2>
+
+  <h3 class="sub">Legend</h3>
+  <ul class="where-legend">
+    <li><span class="where w-macos">macOS</span> your usual macOS</li>
+    <li><span class="where w-stub">Stub</span> the new macOS, once, to set it up</li>
+    <li><span class="where w-recovery">Recovery</span> macOS Recovery, started by holding the power button</li>
+    <li><span class="where w-menu">Boot menu</span> Eclipse&rsquo;s menu and the live system</li>
+  </ul>
+
+  <ol class="step-list">
+
+  <!-- 1 -->
+  <li class="step" id="step-1">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h3>Make three partitions</h3>
+      <span class="where w-macos">macOS</span>
+    </div>
+    <p>Open <b>Disk Utility</b>. Choose <b>View › Show All Devices</b>, select the internal disk at the top
+      of the list, and click <b>Partition</b>. Add three partitions with <b>+</b>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Format</th><th>Size</th></tr></thead>
+        <tbody>
+          <tr><td>MacOS Stub</td><td>APFS</td><td class="notes">60&nbsp;GB or so</td></tr>
+          <tr><td>FreeBSD</td><td>APFS</td><td class="notes">as large as you like</td></tr>
+          <tr><td>TRANSFER</td><td>MS-DOS (FAT)</td><td class="notes">20&nbsp;GB or more</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Use these names: the later steps and the script look for them.</p>
+    <aside class="why">
+      <span class="why-label">Why</span>
+      <p><b>Partitions, not volumes.</b> Disk Utility&rsquo;s <b>Add Volume</b> would put a volume inside
+        macOS&rsquo;s own container. Each of these needs to be a partition of its own, so the stub is a
+        separate macOS install and FreeBSD can later format its partition without touching macOS.</p>
+    </aside>
+  </li>
+
+  <!-- 2 -->
+  <li class="step" id="step-2">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h3>Install a supported macOS into the stub</h3>
+      <span class="where w-macos">macOS</span><span class="where w-stub">Stub</span>
+    </div>
+    <p>In <b>Terminal</b>, check that the <a href="#dl-versions">supported
+      version</a> is offered, then download its installer (about 18&nbsp;GB):</p>
+    <div class="cmd"><pre><code>softwareupdate --list-full-installers</code></pre></div>
+    <div class="cmd"><pre><code>softwareupdate --fetch-full-installer --full-installer-version 27.2.1</code></pre></div>
+    <p>This puts an <b>Install macOS</b> app in Applications. Open it, and when it asks where to install,
+      pick <b>MacOS Stub</b>. The Mac restarts into the new macOS to finish.</p>
+    <p>In the stub&rsquo;s setup, <b>create an administrator account</b> (step&nbsp;4 asks for its
+      password). You can skip signing in with an Apple Account. <b>Don&rsquo;t install updates</b> in the
+      stub: they would change its version.</p>
+    <p>Then start your usual macOS again: shut down, press and hold the power button until the startup
+      options appear, and pick <b>Macintosh HD</b>.</p>
+    <aside class="why">
+      <span class="why-label">Why</span>
+      <p><b>Why a second macOS.</b> Apple&rsquo;s start-up only runs systems through a macOS install,
+        and each install has its own security setting. Using a second one means your own macOS keeps
+        Full Security and is never modified.</p>
+      <p><b>Why its version matters.</b> The stub&rsquo;s macOS version decides which firmware iBoot loads
+        before FreeBSD runs. Once set up, the stub never runs macOS again, so it can&rsquo;t drift to a new
+        version. Updating your own macOS doesn&rsquo;t affect it.</p>
+    </aside>
+  </li>
+
+  <!-- 3 -->
+  <li class="step" id="step-3">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h3>Copy the files and the firmware to TRANSFER</h3>
+      <span class="where w-macos">macOS</span>
+    </div>
+    <p>Unzip the <a href="#download">download</a> and copy its four files to <b>TRANSFER</b>. Then, in
+      Terminal:</p>
+    <div class="cmd"><pre><code>sudo sh /Volumes/TRANSFER/fetch-firmware-macos-metal.sh</code></pre></div>
+    <p>It shows what it will copy and waits for Return. Copying everything takes 15 to 30 minutes. To copy
+      only what the installer needs (under a minute), add <code>--firmware</code>.</p>
+    <table class="copies">
+      <tbody>
+        <tr><td><code>firmware/</code></td><td class="notes">Wi-Fi, Bluetooth, trackpad and camera firmware, about 50&nbsp;MB. The installer needs it.</td></tr>
+        <tr><td><code>macos-system/</code></td><td class="notes">A copy of the stub&rsquo;s macOS system, about 15&nbsp;GB, for running macOS programs in FreeBSD later. Your own files are never copied.</td></tr>
+        <tr><td><code>metal-toolchain/</code></td><td class="notes">Xcode&rsquo;s Metal shader compiler, if Xcode is installed. Optional.</td></tr>
+      </tbody>
+    </table>
+    <aside class="why">
+      <span class="why-label">Why</span>
+      <p><b>Why copy firmware.</b> The Wi-Fi, Bluetooth, trackpad and camera chips run Apple firmware that
+        can&rsquo;t be redistributed, and some of it is made for your Mac alone (signed for it, or
+        calibrated at the factory). So it comes from your Mac.</p>
+      <p><b>Why from the stub.</b> The script reads the stub, not your own macOS, so the firmware matches
+        the supported version. It mounts the stub&rsquo;s volumes read-only, stops if the stub&rsquo;s
+        version isn&rsquo;t supported, and unmounts them again. It writes only to TRANSFER. It needs
+        <code>sudo</code> because some of the files are readable only by the system.</p>
+    </aside>
+  </li>
+
+  <!-- 4 -->
+  <li class="step" id="step-4">
+    <div class="step-head">
+      <span class="step-num">4</span>
+      <h3>Install the boot object on the stub</h3>
+      <span class="where w-recovery">Recovery</span>
+    </div>
+    <p>Shut down. Press and hold the power button until <b>Loading startup options</b> appears, choose
+      <b>Options</b>, and sign in as an administrator. Then, from the <b>Utilities</b> menu:</p>
+    <p><b>a. Startup Security Utility.</b> Select <b>MacOS Stub</b>, click <b>Security Policy</b>, and choose
+      <b>Reduced Security</b>.</p>
+    <p><b>b. Terminal.</b> Run:</p>
+    <div class="cmd"><pre><code>kmutil configure-boot -c /Volumes/TRANSFER/eclipse-boot.bin --raw \
+    --entry-point 2048 --lowest-virtual-address 0 -v "/Volumes/MacOS Stub"</code></pre></div>
+    <p>Answer its questions, using the stub administrator&rsquo;s password if it asks for one.</p>
+    <aside class="why">
+      <span class="why-label">What this does</span>
+      <p><b>Reduced Security</b> lets this one install start a kernel Apple didn&rsquo;t sign. It applies
+        only to MacOS Stub: your own macOS keeps Full Security. It can be changed only here, in Recovery,
+        with an administrator&rsquo;s password, so nothing running in macOS or FreeBSD can change it.</p>
+      <p><b><code>kmutil configure-boot</code></b> is Apple&rsquo;s tool for choosing what a macOS install
+        boots. This command tells the stub to boot <code>eclipse-boot.bin</code> instead of its macOS kernel.
+        It copies the file into the stub&rsquo;s boot files and records it in the stub&rsquo;s security
+        policy, which iBoot checks at every start. The stub&rsquo;s macOS files stay on its partition, but
+        macOS no longer starts from it.</p>
+      <dl class="args">
+        <div><dt><code>-c /Volumes/TRANSFER/eclipse-boot.bin</code></dt><dd>the file to boot</dd></div>
+        <div><dt><code>--raw</code></dt><dd>it&rsquo;s a plain program, not a macOS kernel collection</dd></div>
+        <div><dt><code>--entry-point 2048</code></dt><dd>start it 2048 bytes in, where m1n1&rsquo;s code begins</dd></div>
+        <div><dt><code>--lowest-virtual-address 0</code></dt><dd>its addresses start at 0</dd></div>
+        <div><dt><code>-v "/Volumes/MacOS Stub"</code></dt><dd>the install it applies to: the stub, not your macOS</dd></div>
+      </dl>
+    </aside>
+  </li>
+
+  <!-- 5 -->
+  <li class="step" id="step-5">
+    <div class="step-head">
+      <span class="step-num">5</span>
+      <h3>Start the installer</h3>
+      <span class="where w-menu">Boot menu</span>
+    </div>
+    <p>Restart, holding the power button again, and pick <b>MacOS Stub</b>. Eclipse&rsquo;s boot menu
+      appears. Press the number of <b>Install or recover Eclipse FreeBSD</b>.</p>
+    <p>The live system starts from TRANSFER. The first time, it adds your Mac&rsquo;s firmware to itself (a
+      few seconds), then the installer opens. It asks:</p>
+    <ul class="asks">
+      <li>the partition to install into (it offers only ones that are safe to erase: the <b>FreeBSD</b> one)</li>
+      <li>ZFS or UFS</li>
+      <li>your accounts, keyboard, time zone, services and security options</li>
+      <li>Wi-Fi (optional; needed for the optional apps, eclipse-shell and Eclipse Partitions)</li>
+    </ul>
+    <p>Nothing is written until you confirm, and it asks again before it erases the partition. If graphics
+      don&rsquo;t start, the live system says so and offers the text installer, which installs the same system.</p>
+    <aside class="why">
+      <span class="why-label">Why</span>
+      <p><b>The live system</b> runs from <code>eclipse-installer.img</code> on TRANSFER, read-only, and keeps
+        its changes in memory. It&rsquo;s also the way to repair an install later: it has a browser, a
+        terminal and Eclipse Partitions.</p>
+      <p><b>What&rsquo;s installed:</b> FreeBSD&rsquo;s own base system, with Eclipse&rsquo;s kernel, drivers,
+        M5 settings and the firmware. Nothing else unless you ask for it.</p>
+    </aside>
+  </li>
+
+  <!-- 6 -->
+  <li class="step" id="step-6">
+    <div class="step-head">
+      <span class="step-num">6</span>
+      <h3>Boot FreeBSD</h3>
+      <span class="where w-menu">Boot menu</span>
+    </div>
+    <p>Restart. The boot menu now lists your new install and starts it after five seconds. Press a number to
+      choose something else.</p>
+    <p>For a desktop, install a Wayland compositor with <code>pkg</code>. Hyprland is the tested one, and the
+      GPU drivers come with it:</p>
+    <div class="cmd"><pre><code>pkg install hyprland</code></pre></div>
+  </li>
+
+  </ol>
+</section>
+
+<section class="section prose" aria-labelledby="g-after">
+  <span class="kicker">Afterwards</span>
+  <h2 id="g-after">Living with it</h2>
+  <div class="cards wide after">
+    <div class="card">
+      <h3>Back to macOS</h3>
+      <p>Hold the power button at start-up and pick Macintosh HD. To choose which one starts by default, use
+        <b>System Settings › General › Startup Disk</b> in macOS.</p>
+    </div>
+    <div class="card">
+      <h3>Updates</h3>
+      <p>Update your own macOS as usual: it doesn&rsquo;t affect FreeBSD. In FreeBSD, <code>pkg upgrade</code>.
+        A new <code>eclipse-boot.bin</code> goes on TRANSFER and is installed with the same
+        <code>kmutil</code> command (step&nbsp;4b).</p>
+    </div>
+    <div class="card">
+      <h3>Repairs</h3>
+      <p>The boot menu&rsquo;s <b>Install or recover Eclipse FreeBSD</b> starts the live system, with a browser,
+        a terminal and Eclipse Partitions.</p>
+    </div>
+    <div class="card">
+      <h3>macOS programs</h3>
+      <p>Running macOS programs is set up later, from the copy on TRANSFER.
+        See <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">the Darwin layer&rsquo;s guide</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Removing it</h3>
+      <p>Set the startup disk back to Macintosh HD. Then in Disk Utility&rsquo;s Partition view, delete the
+        MacOS Stub, FreeBSD and TRANSFER partitions, and give the space back to macOS.</p>
+    </div>
+  </div>
+  <p class="muted more">The full details are in the repository&rsquo;s
+    <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">install guide</a> and
+    <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/boot.md">boot chain notes</a>.</p>
+</section>
+
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-brand" href="/" aria-label="Eclipse FreeBSD, home">
+        <img src="/assets/brand/eclipse-freebsd-horizontal.svg" alt="Eclipse FreeBSD" width="1426" height="420" loading="lazy">
+      </a>
+      <div class="footer-contact">
+        <span class="kicker">Contact</span>
+        <a href="mailto:contact@eclipse-freebsd.com">contact@eclipse-freebsd.com</a>
+      </div>
+      <ul class="footer-links">
+        <li><a href="/what-it-is/">What it is</a></li>
+        <li><a href="/install/">Install</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="footer-legal">
+      <p>Eclipse FreeBSD is an independent project. It is not affiliated with or endorsed by Apple&nbsp;Inc.,
+        the FreeBSD Foundation, or the Eclipse Foundation and its Eclipse IDE.</p>
+      <p>Apple, Mac, MacBook Air, macOS and Metal are trademarks of Apple&nbsp;Inc. FreeBSD is a registered
+        trademark of the FreeBSD Foundation. World of Warcraft is a trademark of Blizzard Entertainment.
+        Eclipse is a trademark of the Eclipse Foundation.</p>
+      <p>Eclipse FreeBSD&rsquo;s own code is under the BSD 2-Clause license; the projects it includes keep their own.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

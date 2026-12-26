@@ -36,6 +36,7 @@
   <nav aria-label="Main">
     <ul class="nav-links">
       <li><a href="/what-it-is/" aria-current="page">What it is</a></li>
+      <li><a href="/install/">Install</a></li>
       <li><a href="/about/">About</a></li>
       <li class="nav-github"><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
       <li><a class="nav-contact" href="mailto:contact@eclipse-freebsd.com">Contact</a></li>
@@ -190,20 +191,20 @@
   <ul>
     <li><strong>An M5 MacBook Air</strong> (model Mac17,4). macOS stays installed and remains the
       default. Other M5 Macs need porting work first.</li>
-    <li><strong>A second computer</strong>, the <em>host</em>, connected to the Mac with a
-      <strong>USB-C cable</strong>. It builds the system and drives the Mac during the install.
-      Today the guide uses a host running FreeBSD, which is the recommended choice. The goal is
-      for any operating system to work as the host.</li>
-    <li><strong>About 100&nbsp;GB free</strong> on the Mac, for a small second macOS install
-      (which the Mac needs to boot anything else) and for FreeBSD.</li>
-    <li><strong>A WPA2 Wi-Fi network.</strong></li>
-    <li><strong>Comfort with a terminal.</strong> You&rsquo;ll run build scripts and follow a
-      written guide. You don&rsquo;t need to know how drivers or kernels work.</li>
+    <li><strong>Free space on the SSD</strong>: about 60&nbsp;GB for a small second macOS install
+      (which the Mac needs to boot anything else), 20&nbsp;GB for a partition both systems share,
+      and as much as you like for FreeBSD.</li>
+    <li><strong>An internet connection</strong> in macOS, for the download and Apple&rsquo;s macOS
+      installer.</li>
+    <li><strong>Comfort with a terminal.</strong> You&rsquo;ll paste a few commands into
+      macOS&rsquo;s Terminal and follow a written guide. You don&rsquo;t need to know how drivers
+      or kernels work.</li>
   </ul>
+  <p>No USB drive or second computer is needed: everything is done on the Mac.
+    The <a href="/install/">Install</a> page has the download and the step-by-step guide.</p>
   <div class="callout">
-    <p><strong>An early project.</strong> The full install has been done once, on the reference Mac.
-      The scripts were generalized afterwards, so expect rough edges, and keep a backup of
-      anything important on the Mac.</p>
+    <p><strong>An early project.</strong> The installer is new and has only been run on the
+      reference Mac, so expect rough edges, and keep a backup of anything important on the Mac.</p>
   </div>
 </section>
 
@@ -221,6 +222,7 @@
       </div>
       <ul class="footer-links">
         <li><a href="/what-it-is/">What it is</a></li>
+        <li><a href="/install/">Install</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="https://github.com/bjthompson805/eclipse-freebsd">GitHub</a></li>
       </ul>
