@@ -147,19 +147,10 @@ code {
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--gold); }
 
-.nav-links .nav-contact {
-  border: 1px solid var(--gold-dim);
-  border-radius: 999px;
-  padding: 6px 14px;
-  color: var(--gold);
-}
-.nav-links .nav-contact:hover { border-color: var(--gold); color: var(--corona); }
-
 @media (max-width: 560px) {
   .nav-word { display: none; }
   .nav-links { font-size: 0.72rem; letter-spacing: 0.1em; gap: 12px; }
   .nav-links .nav-github { display: none; }
-  .nav-links .nav-contact { padding: 5px 10px; }
 }
 
 /* ---------- Buttons ---------- */
