@@ -150,7 +150,6 @@ code {
 @media (max-width: 560px) {
   .nav-word { display: none; }
   .nav-links { font-size: 0.72rem; letter-spacing: 0.1em; gap: 12px; }
-  .nav-links .nav-github { display: none; }
 }
 
 /* ---------- Buttons ---------- */
