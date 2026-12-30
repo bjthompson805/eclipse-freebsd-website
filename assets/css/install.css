@@ -36,15 +36,27 @@
 }
 .tab:hover { color: var(--corona); }
 .tab[aria-selected="true"] { background: var(--gold); color: var(--ink); }
-@media (max-width: 400px) {
-  .tab { padding: 0.55em 0.9em; letter-spacing: 0.08em; }
+/* Three tabs in a phone's width: the labels wrap, centred, before they overflow. */
+@media (max-width: 640px) {
+  .tabs { border-radius: 18px; }
+  .tab {
+    display: grid;
+    place-items: center;
+    padding: 0.45em 0.8em;
+    border-radius: 14px;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 /* Leave room for both bars when jumping to an anchor. */
 html { scroll-padding-top: calc(var(--nav-h) + 72px); }
 
 .tabpanel:focus { outline: none; }
-/* Without the script both panels show, one after the other. */
+/* Without the script all panels show, one after the other. */
 .tabpanel[hidden] { display: none; }
 
 /* ---------- Download ---------- */
@@ -211,7 +223,8 @@ h3.sub { margin-top: 2em; }
 
 /* ---------- Steps ---------- */
 
-.step-list { list-style: none; padding: 0; display: grid; gap: 20px; margin-top: 1.5em; }
+/* minmax(0, ...): a long command scrolls in its box instead of widening the step. */
+.step-list { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 1.5em; }
 .step {
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -263,6 +276,23 @@ h3.sub { margin-top: 2em; }
 .args div { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 4px 16px; align-items: baseline; }
 .args dt code { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .args div { grid-template-columns: 1fr; } }
+
+/* After installing: the keys to start with */
+.table-intro { margin-top: 1.2em; }
+.steps > .why { margin-top: 1.5em; }
+.keys { margin-top: 0.8em; }
+.keys div { grid-template-columns: 9rem 1fr; }
+kbd {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--ink-3);
+  color: var(--corona);
+  font: inherit;
+  font-size: 0.875rem;
+}
 
 /* Afterwards */
 .after { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }

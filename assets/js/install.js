@@ -1,7 +1,7 @@
-// The Install page: its two tabs (Download, Installation guide) and the
-// copy buttons on its commands.
+// The Install page: its tabs (Download, Installation guide, After
+// installing) and the copy buttons on its commands.
 //
-// The tabs are links to #download and #guide. Without this script both
+// The tabs are links to #download, #guide and #after. Without this script all
 // panels show, one after the other, and the links jump between them. With
 // it, one panel shows at a time; the address's #fragment picks the panel
 // (an anchor inside a panel, such as #step-4, picks that panel and scrolls

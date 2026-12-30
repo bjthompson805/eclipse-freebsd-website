@@ -12,13 +12,13 @@ from the root of `main`. There's no build step: edit the files and push.
 |---|---|
 | `index.html` | Home: the scroll-driven eclipse, ending with the teaser video |
 | `what-it-is/` | What it is, for newcomers: what it does, what works, what you need |
-| `install/` | Install: a Download tab (the latest release, its files, the supported macOS versions) and an Installation guide tab. Update the release name, link and SHA-256 for each release |
+| `install/` | Install: a Download tab (the latest release, its files, the supported macOS versions), an Installation guide tab and an After installing tab (eclipse-shell, Darling, the Apple desktop, updates). Update the release name, link and SHA-256 for each release |
 | `about/` | About the author and the project's history |
 | `404.html` | Not-found page (GitHub Pages serves it for any missing path) |
 | `assets/css/site.css` | Shared styles: colours, top bar, footer, content pages |
 | `assets/css/home.css` | The home page's scenes |
 | `assets/js/teaser.js` | Moves the eclipse with the scroll; the YouTube player |
-| `assets/css/install.css`, `assets/js/install.js` | The Install page: its tabs, steps, diagrams and copy buttons. Without the script both tabs show, one after the other |
+| `assets/css/install.css`, `assets/js/install.js` | The Install page: its tabs, steps, diagrams and copy buttons. Without the script all the tabs show, one after the other |
 | `assets/brand/` | Logo and wordmark (SVG, text converted to outlines) |
 | `assets/icons/` | Favicon and touch icons |
 | `assets/img/` | Posters and stills |

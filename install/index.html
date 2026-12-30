@@ -57,6 +57,7 @@
   <div class="tabs" role="tablist" aria-label="Install">
     <a class="tab" role="tab" id="tab-download" href="#download" aria-controls="download" aria-selected="true">Download</a>
     <a class="tab" role="tab" id="tab-guide" href="#guide" aria-controls="guide" aria-selected="false">Installation guide</a>
+    <a class="tab" role="tab" id="tab-after" href="#after" aria-controls="after" aria-selected="false">After installing</a>
   </div>
 </div>
 
@@ -65,14 +66,14 @@
 
 <section class="section" aria-labelledby="dl-release">
   <span class="kicker">Latest release</span>
-  <h2 id="dl-release">Eclipse FreeBSD 2026.12.25</h2>
+  <h2 id="dl-release">Eclipse FreeBSD 2026.12.29</h2>
   <div class="download-card wide">
     <div class="download-main">
-      <p class="download-name"><code>eclipse-freebsd-2026.12.25.zip</code> <span class="muted">· 1.2&nbsp;GB</span></p>
+      <p class="download-name"><code>eclipse-freebsd-2026.12.29.zip</code> <span class="muted">· 1.2&nbsp;GB</span></p>
       <p class="muted">For the M5 MacBook Air (Mac17,4). Download it in macOS on that Mac.</p>
     </div>
     <div class="button-row">
-      <a class="button primary" href="https://github.com/bjthompson805/eclipse-freebsd/releases/download/2026.12.25/eclipse-freebsd-2026.12.25.zip">Download</a>
+      <a class="button primary" href="https://github.com/bjthompson805/eclipse-freebsd/releases/download/2026.12.29/eclipse-freebsd-2026.12.29.zip">Download</a>
       <a class="button" href="https://github.com/bjthompson805/eclipse-freebsd/releases">All releases</a>
     </div>
   </div>
@@ -129,8 +130,8 @@
   <span class="kicker">Optional</span>
   <h2 id="dl-verify">Check the download</h2>
   <p>In Terminal, the checksum should match the one below (and the one on the release page):</p>
-  <div class="cmd"><pre><code>shasum -a 256 ~/Downloads/eclipse-freebsd-2026.12.25.zip</code></pre></div>
-  <p class="hash"><code>a3a2dbda612210135fb577a0b3dc9127e9e2e1711f1528c247a5e92858e25822</code></p>
+  <div class="cmd"><pre><code>shasum -a 256 ~/Downloads/eclipse-freebsd-2026.12.29.zip</code></pre></div>
+  <p class="hash"><code>743af3a4b0d86ed69155c8c1e15cdba9c250e16a641ee97d1b034ff1300e3f1a</code></p>
   <div class="button-row next">
     <a class="button primary" href="#guide" data-tab="guide">Next: the installation guide</a>
   </div>
@@ -355,9 +356,10 @@
     </div>
     <p>Restart. The boot menu now lists your new install and starts it after five seconds. Press a number to
       choose something else.</p>
-    <p>For a desktop, install a Wayland compositor with <code>pkg</code>. Hyprland is the tested one, and the
-      GPU drivers come with it:</p>
-    <div class="cmd"><pre><code>pkg install hyprland</code></pre></div>
+    <p>That&rsquo;s the install done. The next tab sets up your desktop and, if you want them, macOS apps.</p>
+    <div class="button-row next">
+      <a class="button primary" href="#after" data-tab="after">Next: after installing</a>
+    </div>
   </li>
 
   </ol>
@@ -374,8 +376,8 @@
     </div>
     <div class="card">
       <h3>Updates</h3>
-      <p>Update your own macOS as usual: it doesn&rsquo;t affect FreeBSD. In FreeBSD, <code>pkg upgrade</code>.
-        A new <code>eclipse-boot.bin</code> goes on TRANSFER and is installed with the same
+      <p>Update your own macOS as usual: it doesn&rsquo;t affect FreeBSD. In FreeBSD,
+        <a href="#a-update"><code>eclipse-update</code></a>. A new <code>eclipse-boot.bin</code> goes on TRANSFER and is installed with the same
         <code>kmutil</code> command (step&nbsp;4b).</p>
     </div>
     <div class="card">
@@ -385,8 +387,8 @@
     </div>
     <div class="card">
       <h3>macOS programs</h3>
-      <p>Running macOS programs is set up later, from the copy on TRANSFER.
-        See <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">the Darwin layer&rsquo;s guide</a>.</p>
+      <p>Two commands set them up, once FreeBSD is running. See
+        <a href="#after">After installing</a>.</p>
     </div>
     <div class="card">
       <h3>Removing it</h3>
@@ -397,6 +399,186 @@
   <p class="muted more">The full details are in the repository&rsquo;s
     <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/install.md">install guide</a> and
     <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/boot.md">boot chain notes</a>.</p>
+</section>
+
+</div>
+
+<!-- ============================================================ After installing -->
+<div class="tabpanel" role="tabpanel" id="after" aria-labelledby="tab-after" tabindex="-1">
+
+<section class="section steps" aria-labelledby="a-steps">
+  <span class="kicker">Three steps, all optional</span>
+  <h2 id="a-steps">After installing</h2>
+  <p>FreeBSD works as it is. These steps add a desktop, then macOS apps. Do them in order, and stop
+    wherever you like: you can come back to the rest any time.</p>
+
+  <p class="table-intro">Steps 2 and 3 are two different ways to run macOS apps:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Step</th><th>What you get</th></tr></thead>
+      <tbody>
+        <tr><td>2. Darling</td><td class="notes">Runs macOS apps in windows on your FreeBSD desktop, using an open-source
+          rebuild of macOS&rsquo;s libraries. Needs about 3&nbsp;GB. Start here.</td></tr>
+        <tr><td>3. Apple desktop</td><td class="notes">Apple&rsquo;s own desktop and apps, such as Safari, from your Mac&rsquo;s
+          copy of macOS. Needs about 25&nbsp;GB and FreeBSD on ZFS.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="why">
+    <span class="why-label">Before you start</span>
+    <p><b>Get online.</b> Every step downloads something. If you picked a Wi-Fi network in the installer,
+      FreeBSD joins it by itself.</p>
+    <p><b>Check that you have <code>sudo</code>.</b> It runs one command as the administrator and asks for your own
+      password. If you chose eclipse-shell in the installer, you have it. If not, add it once. The first
+      command asks for root&rsquo;s password:</p>
+    <div class="cmd"><pre><code>su -</code></pre></div>
+    <div class="cmd"><pre><code>pkg install sudo
+echo '%wheel ALL=(ALL:ALL) ALL' > /usr/local/etc/sudoers.d/wheel
+exit</code></pre></div>
+  </aside>
+
+  <ol class="step-list">
+
+  <!-- 1 -->
+  <li class="step" id="after-1">
+    <div class="step-head">
+      <span class="step-num">1</span>
+      <h3>Set up your desktop</h3>
+      <span class="where w-menu">If you chose eclipse-shell</span>
+    </div>
+    <p>The installer put eclipse-shell in your home folder, ready to set up. Log in as yourself (not as
+      root) and run:</p>
+    <div class="cmd"><pre><code>install-eclipse-shell</code></pre></div>
+    <p>It asks which terminal and file manager you&rsquo;d like. Press Return to take the suggested answer
+      each time. Then it downloads and builds the desktop, which takes a while.</p>
+    <p>When it finishes, log out with <code>exit</code>, log in again, and start the desktop:</p>
+    <div class="cmd"><pre><code>dbus-run-session start-hyprland</code></pre></div>
+    <p>A few keys to get around. <b>Super</b> is the Command key:</p>
+    <dl class="args keys">
+      <div><dt><kbd>Super</kbd> <kbd>Space</kbd></dt><dd>open an app</dd></div>
+      <div><dt><kbd>Super</kbd> <kbd>Q</kbd></dt><dd>open a terminal</dd></div>
+      <div><dt><kbd>Super</kbd> <kbd>C</kbd></dt><dd>close the window</dd></div>
+      <div><dt><kbd>Super</kbd> <kbd>K</kbd></dt><dd>show all the keys</dd></div>
+    </dl>
+    <aside class="why">
+      <span class="why-label">Didn&rsquo;t choose eclipse-shell?</span>
+      <p>Skip this step, and use any Wayland desktop you like. Hyprland is the one that&rsquo;s been tested, and
+        the GPU drivers come with it: <code>sudo pkg install hyprland</code>. macOS apps need a desktop to
+        show their windows.</p>
+    </aside>
+  </li>
+
+  <!-- 2 -->
+  <li class="step" id="after-2">
+    <div class="step-head">
+      <span class="step-num">2</span>
+      <h3>Install Darling, to run macOS apps</h3>
+      <span class="where w-macos">Optional</span>
+    </div>
+    <p>In a terminal, run:</p>
+    <div class="cmd"><pre><code>sudo eclipse-setup-darling</code></pre></div>
+    <p>It says what it will do, then asks one question: the name of your transfer partition.</p>
+    <ul class="asks">
+      <li><b>Have Xcode in macOS, and want games or 3D apps?</b> Type <code>TRANSFER</code>. This adds
+        Apple&rsquo;s Metal compiler, which some of those apps need.</li>
+      <li><b>Otherwise,</b> press Return to skip it. You can run the command again later to add it.</li>
+    </ul>
+    <p>When it says <b>Darling is ready</b>, start a Mac app by running the program inside it. For an app
+      called <i>Some App</i>:</p>
+    <div class="cmd"><pre><code>"./Some App.app/Contents/MacOS/Some App"</code></pre></div>
+    <aside class="why">
+      <span class="why-label">What to expect</span>
+      <p><b>It&rsquo;s early.</b> Some apps work, and many don&rsquo;t yet. Apps must be made for Apple silicon;
+        Intel-only apps won&rsquo;t run.</p>
+      <p><b>It isn&rsquo;t a virtual machine.</b> The apps run directly on FreeBSD, and their windows sit next to
+        your other windows.</p>
+    </aside>
+  </li>
+
+  <!-- 3 -->
+  <li class="step" id="after-3">
+    <div class="step-head">
+      <span class="step-num">3</span>
+      <h3>Install the Apple desktop</h3>
+      <span class="where w-macos">Optional</span>
+    </div>
+    <p>You need two things:</p>
+    <ul class="asks">
+      <li><b>FreeBSD on ZFS.</b> If you chose UFS in the installer, stop here: Darling still works.</li>
+      <li><b>The copy of macOS on TRANSFER.</b> You made it in <a href="#step-3">step&nbsp;3 of the
+        installation</a>, unless you used <code>--firmware</code>.</li>
+    </ul>
+    <p>Then run:</p>
+    <div class="cmd"><pre><code>sudo eclipse-setup-apple-desktop TRANSFER</code></pre></div>
+    <p>It checks everything before it changes anything, then copies about 20&nbsp;GB, which takes a while.
+      If the copy of macOS is missing, it tells you what to run in macOS to make it.</p>
+    <p>When it&rsquo;s done, open a terminal on your desktop. For the whole macOS desktop in a window:</p>
+    <div class="cmd"><pre><code>apple-desktop</code></pre></div>
+    <p>Or for a single app in its own window:</p>
+    <div class="cmd"><pre><code>apple-open Safari</code></pre></div>
+    <p>The first start takes a few minutes, because macOS sets itself up and restarts once. If it asks for a
+      password, type <code>darwin</code>.</p>
+    <aside class="why">
+      <span class="why-label">Why</span>
+      <p><b>Why it copies macOS.</b> Apple&rsquo;s software can&rsquo;t be redistributed, so it comes from your own
+        Mac. Your macOS and your files aren&rsquo;t changed.</p>
+      <p><b>Why it needs Darling.</b> Darling provides what shows its windows. If you skipped step&nbsp;2, this
+        command installs Darling too.</p>
+    </aside>
+  </li>
+
+  </ol>
+</section>
+
+<section class="section prose" aria-labelledby="a-update">
+  <span class="kicker">Once now, then now and again</span>
+  <h2 id="a-update">Keep it up to date</h2>
+  <p>One command updates everything: the kernel, FreeBSD itself and your apps. Run it once after installing,
+    and again for each new FreeBSD version:</p>
+  <div class="cmd"><pre><code>sudo eclipse-update</code></pre></div>
+  <p>Then restart. In between, <code>sudo pkg upgrade</code> is enough.</p>
+  <div class="callout">
+    <p><strong>Don&rsquo;t use <code>freebsd-update</code> or <code>pkgbasify</code>.</strong> They can install
+      FreeBSD&rsquo;s standard kernel, which can&rsquo;t start this Mac.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="a-help">
+  <span class="kicker">If something goes wrong</span>
+  <h2 id="a-help">Common problems</h2>
+  <dl class="terms">
+    <div>
+      <dt><code>install-eclipse-shell</code> isn&rsquo;t found</dt>
+      <dd>Log out, then log in as the user you made in the installer, not as root.</dd>
+    </div>
+    <div>
+      <dt>A setup command stopped partway</dt>
+      <dd>Run it again. Both only do what&rsquo;s still missing.</dd>
+    </div>
+    <div>
+      <dt>It says &ldquo;Restart to finish&rdquo;</dt>
+      <dd>It also installed a newer kernel. Run <code>sudo shutdown -r now</code>, and macOS apps will work
+        after the restart.</dd>
+    </div>
+    <div>
+      <dt>There&rsquo;s no transfer partition with that name</dt>
+      <dd>The command lists the names it found. Use the one you gave the partition in Disk Utility.</dd>
+    </div>
+    <div>
+      <dt>FreeBSD doesn&rsquo;t start after an update</dt>
+      <dd>Restart, and pick the previous kernel (<code>kernel.old</code>) in FreeBSD&rsquo;s start-up menu.</dd>
+    </div>
+    <div>
+      <dt>You want to remove Darling</dt>
+      <dd>Run <code>sudo pkg delete eclipse-darling</code>. This also removes the Apple desktop&rsquo;s programs,
+        but leaves its copy of macOS on the disk.</dd>
+    </div>
+  </dl>
+  <p class="muted more">Still stuck? <a href="https://github.com/bjthompson805/eclipse-freebsd/issues">Open an issue on
+    GitHub</a> or write to <a href="mailto:contact@eclipse-freebsd.com">contact@eclipse-freebsd.com</a>. The technical
+    details are in <a href="https://github.com/bjthompson805/eclipse-freebsd/blob/main/docs/darwin.md">the Darwin
+    layer&rsquo;s guide</a>.</p>
 </section>
 
 </div>
