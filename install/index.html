@@ -519,6 +519,15 @@ exit</code></pre></div>
     <div class="cmd"><pre><code>apple-open Safari</code></pre></div>
     <p>The first start takes a few minutes, because macOS sets itself up and restarts once. If it asks for a
       password, type <code>darwin</code>.</p>
+    <p>Two things help you follow what it&rsquo;s doing:</p>
+    <ul class="asks">
+      <li><b>It keeps running briefly after you close it.</b> macOS shuts down about 20&nbsp;seconds after you
+        close its last window. If you only just opened it, it stays up until about 90&nbsp;seconds after
+        you opened it.</li>
+      <li><b><code>jls</code> shows whether it&rsquo;s running.</b> The Apple desktop runs in a FreeBSD jail
+        named <code>apple</code>. Run <code>jls</code> in a terminal: the jail is listed while macOS is
+        running, and gone once it has shut down.</li>
+    </ul>
     <aside class="why">
       <span class="why-label">Why</span>
       <p><b>Why it copies macOS.</b> Apple&rsquo;s software can&rsquo;t be redistributed, so it comes from your own
