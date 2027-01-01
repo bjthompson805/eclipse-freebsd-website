@@ -521,9 +521,8 @@ exit</code></pre></div>
       password, type <code>darwin</code>.</p>
     <p>Two things help you follow what it&rsquo;s doing:</p>
     <ul class="asks">
-      <li><b>It keeps running briefly after you close it.</b> macOS shuts down about 20&nbsp;seconds after you
-        close its last window. If you only just opened it, it stays up until about 90&nbsp;seconds after
-        you opened it.</li>
+      <li><b>It keeps running briefly after you close it.</b> macOS shuts down about 20&nbsp;seconds after
+        the last window closes, but never within 90&nbsp;seconds of the last time you opened something.</li>
       <li><b><code>jls</code> shows whether it&rsquo;s running.</b> The Apple desktop runs in a FreeBSD jail
         named <code>apple</code>. Run <code>jls</code> in a terminal: the jail is listed while macOS is
         running, and gone once it has shut down.</li>
